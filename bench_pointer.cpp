@@ -48,9 +48,8 @@ inline int int_to_str(char* buf, int32_t value) {
     if (neg) *p++ = '-';
     
     int len = p - tmp;
-    char* out = buf + len;
-    while (p > tmp) {
-        *--out = *--p;
+    for (int i = 0; i < len; i++) {
+        buf[i] = tmp[len - 1 - i];
     }
     return len;
 }
@@ -82,9 +81,8 @@ inline int uint_to_str(char* buf, uint32_t value) {
     } while (value > 0);
     
     int len = p - tmp;
-    char* out = buf + len;
-    while (p > tmp) {
-        *--out = *--p;
+    for (int i = 0; i < len; i++) {
+        buf[i] = tmp[len - 1 - i];
     }
     return len;
 }
@@ -135,12 +133,7 @@ inline int float_to_str(char* buf, double value, int precision = 6) {
         memcpy(buf + len, frac_buf, frac_len);
         len += frac_len;
         
-        while (len > 1 && buf[len - 1] == '0') {
-            len--;
-        }
-        if (buf[len - 1] == '.') {
-            len--;
-        }
+        // 保持printf行为：不移除尾部零
     }
     
     return len;
